@@ -24,13 +24,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: false
+          packages: ''
 
       - name: Accept Android SDK Licenses
         shell: bash
@@ -38,8 +36,10 @@ jobs:
           set +e
           yes | sdkmanager --licenses
           result=${PIPESTATUS[1]}
+          set -e
+
           if [ "$result" -ne 0 ]; then
-            echo "SDK license acceptance failed"
+            echo "Failed to accept Android SDK licenses"
             exit 1
           fi
 
